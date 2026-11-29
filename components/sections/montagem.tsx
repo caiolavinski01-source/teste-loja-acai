@@ -3,21 +3,23 @@
 import { useRef } from "react"
 import Image, { type StaticImageData } from "next/image"
 
-import { gsap, useGSAP } from "@/lib/gsap"
+import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap"
 import banana from "@/public/img/montagem/banana.webp"
-import bananaRodela from "@/public/img/montagem/banana-rodela.webp"
 import copo from "@/public/img/montagem/copo.webp"
 import granola from "@/public/img/montagem/granola.webp"
-import granolaPedaco from "@/public/img/montagem/granola-1.webp"
-import granolaMigalha from "@/public/img/montagem/granola-2.webp"
+import floco1 from "@/public/img/montagem/granola-floco-1.webp"
+import floco2 from "@/public/img/montagem/granola-floco-2.webp"
+import floco3 from "@/public/img/montagem/granola-floco-3.webp"
 import morango from "@/public/img/montagem/morango.webp"
 
 /*
-  Second fold: product presentation, one short pinned scrub timeline.
+  Second fold: product presentation, one scrub timeline on the fold's own scroll (no pin, no extra height).
   Start: the cup stands complete in the centre (morango, banana, granola on the açaí) and a thin thread of
   condensed milk comes down from the top and just touches the tip of the swirl.
   Scroll: the thread sways and thins; morango, banana and granola lift out of the cup and float around it,
   each name drawing in as its topping lands. The cup never moves.
+  Every image appears once: a topping "in the cup" is the same element, moved onto its anchor on the cup;
+  the granola flakes are pieces cut out of the granola photo, so they are not repeated in the pile.
   The markup is the FINAL composition, so reduced motion and no-JS show the finished frame.
 */
 
@@ -107,47 +109,19 @@ const pieces: Piece[] = [
     sizes: "(min-width: 1024px) 10vw, 24vw",
   },
   {
-    id: "morango-fundo",
-    src: morango,
-    alt: "",
-    place: "left-[6%] top-[31%] w-[11vw] lg:left-[31%] lg:top-[27%] lg:w-[4.4vw]",
-    tilt: -28,
-    depth: "back",
-    anchor: "left-[20%] top-[2%] w-[26%]",
-    anchorRot: -14,
-    lift: { x: -0.02, y: -0.06 },
-    at: 0.15,
-    drift: { x: -4, y: -8, r: -4 },
-    sizes: "(min-width: 1024px) 5vw, 12vw",
-  },
-  {
     id: "banana",
     src: banana,
     alt: "Rodelas de banana",
-    place: "left-[3%] top-[51%] w-[31vw] lg:left-[16%] lg:top-[47%] lg:w-[13vw]",
-    tilt: -8,
+    place: "left-[3%] top-[51%] w-[31vw] lg:left-[15%] lg:top-[46%] lg:w-[13vw]",
+    tilt: -6,
     depth: "front",
-    anchor: "left-[-16%] top-[7%] w-[56%]",
-    anchorRot: -6,
+    anchor: "left-[-20%] top-[6%] w-[56%]",
+    anchorRot: -4,
     lift: { x: -0.03, y: -0.05 },
-    at: 0.7,
+    at: 0.55,
     drift: { x: -6, y: 8, r: -3 },
     label: { text: "Banana", className: "top-full left-[6%] mt-3 lg:mt-4 max-lg:[&_[data-label-line]]:hidden" },
     sizes: "(min-width: 1024px) 14vw, 32vw",
-  },
-  {
-    id: "banana-rodela",
-    src: bananaRodela,
-    alt: "",
-    place: "left-[79%] top-[55%] w-[13vw] lg:left-[27%] lg:top-[70%] lg:w-[4.8vw]",
-    tilt: 24,
-    depth: "front",
-    anchor: "left-[4%] top-[5%] w-[22%]",
-    anchorRot: 8,
-    lift: { x: -0.01, y: -0.05 },
-    at: 0.85,
-    drift: { x: 4, y: -6, r: 8 },
-    sizes: "(min-width: 1024px) 6vw, 14vw",
   },
   {
     id: "granola",
@@ -156,55 +130,55 @@ const pieces: Piece[] = [
     place: "left-[70%] top-[75%] w-[24vw] lg:left-[66%] lg:top-[63%] lg:w-[8.5vw]",
     tilt: 6,
     depth: "front",
-    anchor: "left-[30%] top-[17%] w-[38%]",
+    anchor: "left-[28%] top-[16%] w-[42%]",
     anchorRot: 0,
     lift: { x: 0.01, y: -0.04 },
-    at: 1.3,
+    at: 1.1,
     drift: { x: 4, y: 6, r: 3 },
     label: { text: "Granola", className: LABEL_SIDE },
     sizes: "(min-width: 1024px) 10vw, 26vw",
   },
   {
-    id: "granola-pedaco",
-    src: granolaPedaco,
+    id: "granola-floco-1",
+    src: floco1,
     alt: "",
-    place: "left-[60%] top-[66%] w-[6vw] lg:left-[59.5%] lg:top-[54%] lg:w-[2.4vw]",
+    place: "left-[60%] top-[66%] w-[5vw] lg:left-[59.5%] lg:top-[54%] lg:w-[1.8vw]",
     tilt: -18,
     depth: "front",
-    anchor: "left-[44%] top-[14%] w-[13%]",
+    anchor: "left-[46%] top-[15%] w-[7%]",
     anchorRot: 0,
     lift: { x: 0.005, y: -0.05 },
-    at: 1.45,
+    at: 1.25,
     drift: { x: 3, y: -7, r: -10 },
-    sizes: "(min-width: 1024px) 3vw, 7vw",
+    sizes: "(min-width: 1024px) 2vw, 5vw",
   },
   {
-    id: "granola-migalha",
-    src: granolaMigalha,
+    id: "granola-floco-2",
+    src: floco2,
     alt: "",
-    place: "left-[22%] top-[81%] w-[4.5vw] lg:left-[72%] lg:top-[55%] lg:w-[1.5vw]",
+    place: "left-[22%] top-[81%] w-[4vw] lg:left-[72%] lg:top-[55%] lg:w-[1.5vw]",
     tilt: 20,
     depth: "front",
-    anchor: "left-[60%] top-[18%] w-[8%]",
+    anchor: "left-[60%] top-[19%] w-[6%]",
     anchorRot: 0,
-    lift: { x: 0.01, y: -0.04 },
-    at: 1.55,
+    lift: { x: 0.005, y: -0.05 },
+    at: 1.35,
     drift: { x: -3, y: -5, r: 14 },
     sizes: "(min-width: 1024px) 2vw, 5vw",
   },
   {
-    id: "granola-pedaco-2",
-    src: granolaPedaco,
+    id: "granola-floco-3",
+    src: floco3,
     alt: "",
-    place: "left-[12%] top-[73%] w-[5vw] lg:left-[37.5%] lg:top-[64%] lg:w-[1.9vw]",
+    place: "left-[12%] top-[73%] w-[4.5vw] lg:left-[37.5%] lg:top-[63%] lg:w-[1.6vw]",
     tilt: 40,
-    depth: "back",
-    anchor: "left-[30%] top-[18%] w-[10%]",
+    depth: "front",
+    anchor: "left-[33%] top-[20%] w-[6%]",
     anchorRot: 0,
-    lift: { x: -0.01, y: -0.04 },
-    at: 1.65,
+    lift: { x: 0.005, y: -0.05 },
+    at: 1.45,
     drift: { x: -3, y: 6, r: 12 },
-    sizes: "(min-width: 1024px) 2.4vw, 6vw",
+    sizes: "(min-width: 1024px) 2vw, 5vw",
   },
 ]
 
@@ -219,12 +193,8 @@ export function Montagem() {
     () => {
       const mm = gsap.matchMedia()
       mm.add(
-        {
-          desktop: "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
-          mobile: "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
-        },
-        (ctx) => {
-          const { desktop } = ctx.conditions as { desktop: boolean }
+        MOTION_OK,
+        () => {
           const section = ref.current!
           const q = gsap.utils.selector(section)
 
@@ -254,9 +224,10 @@ export function Montagem() {
           const tl = gsap.timeline({
             scrollTrigger: {
               trigger: section,
-              start: "top top",
-              end: desktop ? "+=70%" : "+=50%", // a short hold inside the fold, no extra section
-              pin: true,
+              // No pin: it plays while the fold crosses the screen, from "toppings visible on the cup"
+              // to "the floating composition still fully in view".
+              start: "top 25%",
+              end: "top -15%",
               scrub: 1,
               invalidateOnRefresh: true,
             },
